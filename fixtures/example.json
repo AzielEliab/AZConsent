@@ -1,0 +1,10 @@
+{
+  "grantId": "grant-1",
+  "subject": "actor-a",
+  "requestedSubject": "actor-a",
+  "purpose": "research",
+  "requestedPurpose": "research",
+  "expiresAt": 120,
+  "now": 100,
+  "revoked": false
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AZConsent check-purpose v0.1 draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "grantId",
+    "subject",
+    "requestedSubject",
+    "purpose",
+    "requestedPurpose",
+    "expiresAt",
+    "now",
+    "revoked"
+  ],
+  "properties": {
+    "grantId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*(?![\\s\\S])",
+      "maxLength": 96
+    },
+    "subject": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*(?![\\s\\S])",
+      "maxLength": 96
+    },
+    "requestedSubject": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*(?![\\s\\S])",
+      "maxLength": 96
+    },
+    "purpose": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*(?![\\s\\S])",
+      "maxLength": 96
+    },
+    "requestedPurpose": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*(?![\\s\\S])",
+      "maxLength": 96
+    },
+    "expiresAt": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "now": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "revoked": {
+      "type": "boolean"
+    }
+  }
+}
