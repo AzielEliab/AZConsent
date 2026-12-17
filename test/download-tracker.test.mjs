@@ -111,6 +111,10 @@ describe("AZConsent download tracker", () => {
     assert.match(listing, /azconsent-0\.1\.0\/package\.json/);
     assert.match(listing, /azconsent-0\.1\.0\/cli\.mjs/);
     assert.match(listing, /azconsent-0\.1\.0\/LICENSE/);
+    assert.equal(listing.includes("package-lock.json"), false);
+    const archivedHandoff = execFileSync("tar", ["-xOzf", ARCHIVE.pathname, "azconsent-0.1.0/GROK_HANDOFF.md"]);
+    const trackedHandoff = readFileSync(new URL("../GROK_HANDOFF.md", import.meta.url));
+    assert.deepEqual(archivedHandoff, trackedHandoff);
     const packed = execFileSync("tar", ["-xOzf", ARCHIVE.pathname, "azconsent-0.1.0/package.json"], { encoding: "utf8" });
     assert.equal(JSON.parse(packed).version, "0.1.0");
 

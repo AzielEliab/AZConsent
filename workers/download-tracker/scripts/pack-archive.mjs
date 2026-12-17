@@ -4,26 +4,42 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "../../..");
-const out = resolve(root, "workers/download-tracker/public/azconsent-0.1.0.tar.gz");
+const relOut = "workers/download-tracker/public/azconsent-0.1.0.tar.gz";
+const out = resolve(root, relOut);
+
+function git(args, opts = {}) {
+  return execFileSync("git", args, { cwd: root, encoding: "utf8", ...opts });
+}
+
+const porcelain = git(["status", "--porcelain", "--untracked-files=all"]);
+const blockers = [];
+for (const line of porcelain.split("\n")) {
+  if (!line) continue;
+  const path = line.slice(3).split(" -> ").pop();
+  if (path === relOut) continue;
+  blockers.push(line);
+}
+if (blockers.length) {
+  console.error("pack-archive: refusing to pack a dirty worktree. Commit or stash changes other than the archive.");
+  console.error(blockers.join("\n"));
+  process.exit(1);
+}
 
 execFileSync(
-  "tar",
+  "git",
   [
-    "-czf",
-    out,
-    "--exclude=.git",
-    "--exclude=node_modules",
-    "--exclude=dist",
-    "--exclude=.wrangler",
-    "--exclude=vault",
-    "--exclude=azconsent-0.1.0.tar.gz",
-    "--transform",
-    "s,^\\./,azconsent-0.1.0/,",
-    "-C",
-    root,
+    "archive",
+    "--format=tar.gz",
+    "--prefix=azconsent-0.1.0/",
+    `--output=${out}`,
+    "HEAD",
+    "--",
     ".",
+    `:(exclude)${relOut}`,
+    ":(exclude)package-lock.json",
+    ":(exclude)**/package-lock.json",
   ],
-  { stdio: "inherit" },
+  { cwd: root, stdio: "inherit" },
 );
 
 console.log(out);
