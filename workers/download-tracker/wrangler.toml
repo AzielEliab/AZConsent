@@ -4,8 +4,8 @@ compatibility_date = "2026-12-17"
 workers_dev = true
 account_id = "ac575a9b822bea2bed97d0ab73aed238"
 
-# Placeholder id. Before deploy, create a NEW KV namespace titled AZCONSENT_DOWNLOADS
-# and replace this id. Do not reuse another product's namespace id.
+# Live KV namespace id for AZCONSENT_DOWNLOADS. Forks that self-host should
+# create their own KV namespace and use that id here instead.
 # Local `wrangler dev` simulates DOWNLOADS and does not need the live id.
 [[kv_namespaces]]
 binding = "DOWNLOADS"

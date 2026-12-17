@@ -12,7 +12,7 @@ The rose-star image at `GET /sigil.png` is a visual brand mark only.
 
 ## Count
 
-KV binding `DOWNLOADS`. Create a **new** namespace titled `AZCONSENT_DOWNLOADS` and replace the all-zero placeholder id in `wrangler.toml` before deploy. Do not reuse another product's namespace id. `wrangler dev` simulates the binding and does not need the live id.
+KV binding `DOWNLOADS`. The checked-in id `265251cdf7d6431d9ae9b707b45df3bf` is the live `AZCONSENT_DOWNLOADS` namespace. Forks that self-host should create their own KV namespace and set that id in `wrangler.toml`. `wrangler dev` simulates the binding and does not need the live id.
 
 Key layout: `azconsent|owner|repo|branch|fork`.
 
