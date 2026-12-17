@@ -9,7 +9,7 @@ account_id = "ac575a9b822bea2bed97d0ab73aed238"
 # Local `wrangler dev` simulates DOWNLOADS and does not need the live id.
 [[kv_namespaces]]
 binding = "DOWNLOADS"
-id = "00000000000000000000000000000000"
+id = "265251cdf7d6431d9ae9b707b45df3bf"
 
 [assets]
 directory = "./public"
