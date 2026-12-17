@@ -12,6 +12,8 @@
 
 `npm test` runs synthetic CLI and direct-library cases. `npm run preview -- fixtures/example.json` runs `check-purpose` without contacting or updating anything. Validator rejects unknown fields, bad types and out-of-policy sizes or IDs. The checked-in schema and declaration file describe the draft interface. Candidate metadata is inert and not the Runtime catalog schema. Nothing in this starter mints a Runtime receipt, proves identity, authenticates a user, or asserts deployment status.
 
+`workers/download-tracker` is source for a counted archive Worker. It is not deployed, it does not create a KV namespace, and it does not register the catalog.
+
 ## Complete next
 
 Use verified grant issuer, exact resource scope, audience and revocation snapshots; freshness, replay, deletion and consent-withdrawal policy must be enforced upstream. No PII in receipts; never claim recall of already distributed copies.
